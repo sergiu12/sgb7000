@@ -1,0 +1,115 @@
+kind: agent_card
+eyebrow: "ADK Agent · Memory Bank Demo"
+title: "sgb7000 Memory Bank — Cross-Session Recall"
+subtitle: "PreloadMemoryTool + HTML-filtered after_agent_callback · VertexAiMemoryBankService (local InMemory)"
+badge: "LlmAgent + Memory"
+badge_icon: sparkle
+accent: indigo
+alt: >-
+  ADK-VL v1.0 card for sgb7000 Memory Bank demo showing optional model override
+  entering before_model_callback, PreloadMemoryTool loading cross-session user
+  preferences from VertexAiMemoryBankService, publish_game FunctionTool with
+  HTML5 validation gate and self-retry loop, and after_agent_callback stripping
+  raw HTML5 code before calling add_events_to_memory.
+footer: "ADK-VL v1.0 · demos/memory-bank"
+
+layout:
+  width: 880
+
+traits:
+  - label: "2 Tools (+PreloadMemory)"
+    accent: emerald
+    icon: tool
+  - label: "2 Callbacks (+after_agent)"
+    accent: sky
+    icon: shield
+  - label: "Memory Bank (user_id)"
+    accent: violet
+    icon: sparkle
+  - label: "HTML Stripped"
+    accent: amber
+    icon: gate
+
+inputs:
+  - title: "Model Override"
+    target: callback
+    accent: sky
+    lines:
+      - text: 'metadata["model"]'
+        mono: true
+      - text: "or selected_model"
+        mono: true
+  - title: "User Prompt"
+    target: agent
+    accent: indigo
+    lines:
+      - "Chat or game prompt + preloaded user memories."
+
+callback:
+  hook: "before_model"
+  name: "_apply_requested_model()"
+  accent: sky
+  gate:
+    input: "override (4 models)"
+    condition: "ALLOWED?"
+    pass: "✓ set model · W active_model"
+    fallback: "✗ keep default MODEL"
+
+agent:
+  name: "sgb7000-memory"
+  accent: indigo
+  model: "gemini-4-neon"
+  retry_badge: "HTTP 3x"
+  planner: "BuiltInPlanner · thoughts=True · after_agent saves memories"
+  summary_lines:
+    - "Applies preloaded style, controls, and audio preferences across fresh sessions; after each turn, _save_memories_callback strips raw html_code and ingests events."
+
+tools:
+  - name: "PreloadMemoryTool()"
+    kind_tag: "Built-in ADK"
+    icon: sparkle
+    accent: violet
+    call_label: "preload user preferences (app_name, user_id)"
+    return_label: "✓ VertexAiMemoryBankService facts"
+  - name: "publish_game()"
+    kind_tag: "FunctionTool"
+    icon: tool
+    accent: emerald
+    call_label: "call publish_game(html_code, ...)"
+    return_label: '✓ status: "published"'
+    gate:
+      title: "HTML VALID?"
+      sub: "<html>+<script>"
+      pass: '✓ W·Δ state["current_game"]'
+      fail: '✗ return {"status": "error"}'
+      retry_label: "✗ Error|LLM Retry"
+
+outputs:
+  - title: "Chat + Thoughts"
+    source: agent_top
+    accent: indigo
+    lines:
+      - "Reasoning + applied memories"
+  - title: "Memory Write"
+    source: agent_bottom
+    accent: amber
+    lines:
+      - text: "add_events_to_memory"
+        mono: true
+      - "HTML stripped · async"
+  - title: "Playable Game"
+    source: state
+    accent: violet
+    lines:
+      - text: "state_delta"
+        mono: true
+        highlight: true
+      - "current_game → <iframe srcDoc>"
+
+state_keys:
+  - key: "selected_model"
+    mode: "R"
+  - key: "active_model"
+    mode: "W/R"
+  - key: "current_game"
+    mode: "W·Δ"

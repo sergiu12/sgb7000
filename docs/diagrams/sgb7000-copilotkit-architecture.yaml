@@ -1,0 +1,55 @@
+mode: tracks
+eyebrow: "Demo 1 · demos/copilotkit-ag-ui/"
+title: "CopilotKit v2 + ag-ui-geap Protocol Bridge"
+subtitle: "Reuses Core's sgb7000-core ADK agent untouched with zero local middleware source files"
+badge: "ag-ui-geap PyPI · Firestore"
+accent: sky
+alt: >-
+  Two-row deployment flow diagram for Demo 1 (demos/copilotkit-ag-ui/): Browser Game Studio UI
+  connects over HTTPS with Cloud Run IAP ES256 JWT to Cloud Run IAP CopilotKit UI
+  (sgb7000-copilotkit-frontend), which strips inbound X-Goog-* headers and calls Cloud Run IAM
+  ag-ui-geap middleware (PyPI CLI + Firestore) over OIDC + SSE, streaming from the untouched Core
+  Agent Runtime (sgb7000-core) inside the Gemini Platform boundary layer over OAuth2 ADC
+  :streamQuery.
+footer: "Demo 1 · demos/copilotkit-ag-ui/ · reuses Core agent/ untouched"
+
+layout:
+  width: 880
+  pad_x: 24
+  track_gap: 16
+  node_width: 168
+  node_height: 60
+  arrow_width: 118
+  max_per_row: 3
+  row_gap: 60
+
+tracks:
+  - title: "Demo 1 · CopilotKit v2 + ag-ui-geap (reuses Core agent untouched)"
+    accent: sky
+    chips: ["demos/copilotkit-ag-ui/", "uvx ag-ui-geap deploy", "Firestore"]
+    groups:
+      - label: "Gemini Platform"
+        accent: indigo
+        steps: [3]
+    steps:
+      - eyebrow: "Browser"
+        title: "Game Studio UI"
+        subtitle: "CopilotKit v2 · iframe"
+        edge_label: "HTTPS + IAP"
+        edge_sub: "ES256 JWT"
+      - eyebrow: "Cloud Run (IAP)"
+        title: "CopilotKit UI"
+        subtitle: "copilotkit-frontend"
+        highlight: true
+        edge_label: "OIDC + SSE"
+        edge_sub: "strips X-Goog-*"
+      - eyebrow: "Cloud Run (IAM)"
+        title: "ag-ui-geap"
+        subtitle: "PyPI CLI + Firestore"
+        highlight: true
+        edge_label: "OAuth2 ADC"
+        edge_sub: ":streamQuery"
+      - eyebrow: "Agent Runtime"
+        title: "sgb7000-core"
+        subtitle: "Untouched Core Agent"
+        accent: indigo

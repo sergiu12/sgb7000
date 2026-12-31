@@ -1,0 +1,187 @@
+kind: agent_blueprint
+eyebrow: "ADK-VL v1.0 · Google ADK Agent Blueprint"
+title: "sgb7000 — Simple Game Builder 7000"
+subtitle: "Single LlmAgent · Dynamic model callback · BuiltInPlanner · Stateful publish_game FunctionTool"
+badge: "SINGLE LlmAgent · AdkApp"
+badge_icon: sparkle
+accent: indigo
+alt: >-
+  ADK-VL v1.0 agent blueprint of sgb7000 showing inputs (RunConfig model override,
+  user prompt, env defaults), before_model_callback allowlist gate (_apply_requested_model),
+  root LlmAgent (Gemini gemini-4-neon with HttpRetryOptions attempts=3, BuiltInPlanner
+  with include_thoughts=True, SYSTEM_INSTRUCTION), publish_game FunctionTool with
+  HTML5 validation gate and dashed LLM self-retry loop, shared session.state bus
+  (selected_model, active_model, current_game), and streaming outputs plus AdkApp endpoints.
+footer: "ADK-VL v1.0 · sgb7000 Core Agent"
+
+layout:
+  width: 1120
+
+signature:
+  - label: "TYPE"
+    value: "LlmAgent"
+    accent: indigo
+    icon: sparkle
+  - label: "WORKFLOW"
+    value: "None (Direct)"
+    accent: slate
+  - label: "SUB-AGENTS"
+    value: "0"
+    accent: slate
+  - label: "PARALLEL"
+    value: "None"
+    accent: slate
+  - label: "TOOLS"
+    value: "1 (FunctionTool)"
+    accent: emerald
+    icon: tool
+  - label: "CALLBACKS"
+    value: "1"
+    accent: sky
+    icon: shield
+  - label: "GATES"
+    value: "2"
+    accent: amber
+    icon: gate
+  - label: "RETRIES"
+    value: "HTTP 3x + Tool Loop"
+    accent: amber
+    icon: loop
+
+app:
+  label: 'App(name="app")  ·  AdkApp'
+  files: "agent/app/agent.py · agent_engine_app.py"
+  runtime_chips:
+    - ":query"
+    - ":streamQuery?alt=sse"
+    - "A2A /a2a/app"
+    - "Cloud Trace"
+
+inputs:
+  - eyebrow: "IN-1 · Override"
+    tag: "optional"
+    title: "Model Selection"
+    accent: sky
+    lines:
+      - text: 'custom_metadata["model"]'
+        mono: true
+      - text: 'fallback: state["selected_model"]'
+        mono: true
+        highlight: true
+  - eyebrow: "IN-2 · Message"
+    tag: 'role="user"'
+    title: "User Prompt"
+    accent: indigo
+    lines:
+      - text: "types.Content"
+        mono: true
+      - "Normal chat OR request to build / modify a vanilla JS web game."
+      - "Triggers ReAct turn inside root_agent."
+  - eyebrow: "IN-3 · Config"
+    tag: "env"
+    title: "Runtime Defaults"
+    accent: slate
+    lines:
+      - text: "SGB7000_MODEL=gemini-4-neon"
+        mono: true
+      - text: "SGB7000_DEPLOYMENT=sgb7000-core"
+        mono: true
+
+scope_note:
+  eyebrow: "ADK Topology Check"
+  title: "Single Agent Only"
+  accent: slate
+  lines:
+    - "No Sequential, Parallel, or LoopAgent container."
+    - "Zero sub_agents or AgentTool delegation."
+    - "All control stays in one LlmAgent ReAct turn with a stateful FunctionTool."
+
+callback:
+  hook: "before_model"
+  name: "_apply_requested_model()"
+  tag: "returns None"
+  accent: sky
+
+agent:
+  eyebrow: "LlmAgent · ROOT"
+  name: "sgb7000"
+  class_tag: "google.adk.agents.Agent"
+  accent: indigo
+  model:
+    provider: "Gemini"
+    default: "gemini-4-neon"
+    retry_badge: "HTTP 3x"
+    retry_detail: "HttpRetryOptions(attempts=3)"
+    models_note: "4 models: 3.8-flash · 4-H/Ne/C"
+  planner:
+    name: "BuiltInPlanner"
+    lines:
+      - "include_thoughts=True"
+      - "thinking_level=default (HIGH)"
+      - "Streams reasoning before code"
+  instruction_badge: "sub_agents=[] · Single-turn ReAct"
+  instruction_steps:
+    - "1. Normal chat → answer directly in text (no tool call)"
+    - "2. Game request → stream 1–2 sentence build plan before calling tool"
+    - "3. Build single-file HTML5 + CSS + Vanilla JS + Web Audio SFX (M mute)"
+    - "4. Call publish_game(...) → reply with concise controls & SFX summary"
+
+tool:
+  eyebrow: "FunctionTool · ToolContext"
+  name: "publish_game()"
+  tag: "tools[0]"
+  accent: emerald
+  params: "args: title, description, controls, html_code  +  tool_context: ToolContext"
+
+outputs:
+  - eyebrow: "OUT-1 · Surface"
+    tag: "AdkApp"
+    title: "Runtime & Observability"
+    accent: slate
+    lines:
+      - text: ":query · :streamQuery?alt=sse"
+        mono: true
+      - text: "A2A Card (/a2a/app)"
+        mono: true
+      - "Cloud Trace + Cloud Logging"
+  - eyebrow: "OUT-2 · Reasoning"
+    tag: "SSE"
+    title: "Streamed Thoughts"
+    accent: amber
+    lines:
+      - text: "Event part (thought=True)"
+        mono: true
+      - "Live BuiltInPlanner design reasoning."
+  - eyebrow: "OUT-3 · Assistant"
+    tag: 'role="model"'
+    title: "Streamed Chat Text"
+    accent: indigo
+    lines:
+      - text: "types.Content"
+        mono: true
+      - "Pre-tool 1–2 sentence plan + concise post-publish controls & SFX reply."
+  - eyebrow: "OUT-4 · State Event"
+    tag: "state_delta"
+    title: "Native State Delta"
+    accent: violet
+    lines:
+      - text: "Event.actions.state_delta"
+        mono: true
+        highlight: true
+      - text: "active_model + current_game"
+        mono: true
+      - "{title, desc, controls, html_code, version, model} → <iframe srcDoc>"
+
+state_bus:
+  - id: "S1"
+    key: "selected_model"
+    mode: "R"
+    detail: "Read by _apply_requested_model (UI fallback)"
+  - id: "S2"
+    key: "active_model"
+    mode: "W·Δ / R"
+    detail: "Written by callback; read by publish_game"
+  - id: "S3"
+    key: "current_game"
+    mode: "W·Δ → OUT-4"
+    detail: "Written by publish_game; emitted as state_delta"

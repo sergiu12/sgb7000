@@ -1,0 +1,54 @@
+mode: tracks
+eyebrow: "Demo 2 · demos/memory-bank/"
+title: "Cross-Session Memory with Gemini Platform Memory Bank"
+subtitle: "Reuses Core's untouched frontend container image with PreloadMemoryTool and HTML-stripped ingestion"
+badge: "Memory Bank · Cross-Session"
+accent: emerald
+alt: >-
+  Two-row deployment flow diagram for Demo 2 (demos/memory-bank/): Browser Game Studio UI connects
+  over HTTPS with Cloud Run IAP ES256 JWT to Cloud Run IAP Memory Studio UI (sgb7000-memory-frontend,
+  reusing Core's untouched frontend image), which passes verified IAP user_id over OAuth2 ADC into
+  the Gemini Platform boundary layer encompassing both Agent Runtime (sgb7000-memory, ADK +
+  PreloadMemory) and Memory Bank (Long-Term Facts, VertexAiMemoryBankService) connected via
+  HTML-stripped add_events.
+footer: "Demo 2 · demos/memory-bank/ · reuses Core frontend/ image untouched"
+
+layout:
+  width: 880
+  pad_x: 24
+  track_gap: 16
+  node_width: 168
+  node_height: 60
+  arrow_width: 118
+  max_per_row: 3
+  row_gap: 54
+
+tracks:
+  - title: "Demo 2 · Memory Bank (reuses Core frontend image, zero UI changes)"
+    accent: emerald
+    chips: ["demos/memory-bank/", "PreloadMemoryTool", "keeps memories on redeploy"]
+    groups:
+      - label: "Gemini Platform"
+        accent: emerald
+        steps: [2, 3]
+    steps:
+      - eyebrow: "Browser"
+        title: "Game Studio UI"
+        subtitle: "Chat · Sessions · iframe"
+        edge_label: "HTTPS + IAP"
+        edge_sub: "ES256 JWT"
+      - eyebrow: "Cloud Run (IAP)"
+        title: "Memory Studio UI"
+        subtitle: "Reused Core UI image"
+        edge_label: "OAuth2 ADC"
+        edge_sub: "IAP user_id"
+      - eyebrow: "Agent Runtime"
+        title: "sgb7000-memory"
+        subtitle: "ADK + PreloadMemory"
+        highlight: true
+        edge_label: "add_events"
+        edge_sub: "HTML stripped"
+      - eyebrow: "Memory Bank"
+        title: "Long-Term Facts"
+        subtitle: "VertexAiMemoryBank"
+        highlight: true

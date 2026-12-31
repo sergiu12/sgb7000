@@ -1,0 +1,47 @@
+mode: tracks
+eyebrow: "sgb7000 Core · Deployment Flow"
+title: "Core 2-Service Stack (Direct Next.js -> Agent Runtime)"
+subtitle: "Minimal baseline with native managed Sessions and Raw ADK Event Inspector"
+badge: "2 Services · Cloud Run IAP"
+accent: indigo
+alt: >-
+  Deployment flow diagram for sgb7000 Core: Browser Game Studio UI connects over HTTPS with Cloud
+  Run IAP ES256 JWT to Cloud Run IAP service sgb7000-frontend (Direct Next.js /api/chat), which
+  calls Agent Runtime sgb7000-core (ADK + Native Sessions) inside the Gemini Platform boundary
+  layer over OAuth2 ADC :streamQuery SSE.
+footer: "Core stack · agent/ + frontend/ + deploy/deploy-cloud-run.sh"
+
+layout:
+  width: 880
+  pad_x: 24
+  track_gap: 16
+  node_width: 168
+  node_height: 60
+  arrow_width: 118
+  max_per_row: 3
+  row_gap: 54
+
+tracks:
+  - title: "Core · Direct Next.js -> Agent Runtime (2 services)"
+    accent: indigo
+    chips: ["agent/", "frontend/", "deploy/deploy-cloud-run.sh"]
+    groups:
+      - label: "Gemini Platform"
+        accent: indigo
+        steps: [2]
+    steps:
+      - eyebrow: "Browser"
+        title: "Game Studio UI"
+        subtitle: "Chat · Sessions · iframe"
+        edge_label: "HTTPS + IAP"
+        edge_sub: "ES256 JWT"
+      - eyebrow: "Cloud Run (IAP)"
+        title: "sgb7000-frontend"
+        subtitle: "Direct Next.js /api/chat"
+        highlight: true
+        edge_label: "OAuth2 ADC"
+        edge_sub: ":streamQuery SSE"
+      - eyebrow: "Agent Runtime"
+        title: "sgb7000-core"
+        subtitle: "ADK + Native Sessions"
+        highlight: true
