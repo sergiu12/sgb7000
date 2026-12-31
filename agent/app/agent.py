@@ -31,7 +31,7 @@ from google.adk.tools.tool_context import ToolContext
 from google.genai import types
 
 # Semantic version of the sgb7000 solution (kept in lockstep with pyproject.toml / README.md).
-AGENT_VERSION = "0.9.7"
+AGENT_VERSION = "0.9.8"
 # Runtime deployment label (overridden by deploy/deploy-cloud-run.sh to sgb7000-xx, e.g. sgb7000-b1).
 AGENT_DEPLOYMENT = (
     os.getenv("SGB7000_DEPLOYMENT")

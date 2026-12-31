@@ -40,7 +40,7 @@ class _FakeLlmRequest:
 def test_root_agent_identity_and_thinking() -> None:
     assert root_agent.name == "sgb7000"
     assert DEFAULT_MODEL == "gemini-4-neon"
-    assert AGENT_VERSION == "0.9.7"
+    assert AGENT_VERSION == "0.9.8"
     assert AGENT_DEPLOYMENT
     assert root_agent.before_model_callback is _apply_requested_model
     assert publish_game in root_agent.tools

@@ -1,5 +1,9 @@
 # Changes
 
+## v0.9.8 (2026-12-31)
+
+- Added a link to the published Medium walkthrough (*"SGB7000: Learn to run your agents on Gemini Platform with a not-so-toy agent"*) in `README.md`.
+
 ## v0.9.7 (2026-12-31)
 
 - Polished cold-start documentation across `README.md`, `demos/copilotkit-ag-ui/README.md`, and `demos/memory-bank/README.md`: tightened Step 0 by linking `SECURITY.md`, split Offline CI Checks vs. Post-Deploy Live Cloud QA subheadings, clarified `roles/aiplatform.user` + ADC requirements for `test_memory_bank_live.py` and the Python SDK snippet, added `# Edit .env` prompts before local `google-agents-cli` runs, linked `../../.env.example` in demo deploy prerequisites, and cross-linked `e2e/test_memory_bank_live.py` from `demos/memory-bank/README.md`.

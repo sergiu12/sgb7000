@@ -1,6 +1,6 @@
 {
   "name": "sgb7000-frontend",
-  "version": "0.9.7",
+  "version": "0.9.8",
   "private": true,
   "scripts": {
     "dev": "next dev -p 3000",

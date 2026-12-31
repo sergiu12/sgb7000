@@ -278,7 +278,7 @@ def _local_adk_mock_server(game_html: str) -> Iterator[tuple[str, dict[str, Any]
                     "description": "Triggers a runtime script error inside the iframe.",
                     "controls": "None",
                     "html_code": game_html,
-                    "version": "0.9.7",
+                    "version": "0.9.8",
                     "deployment": "local-adk",
                     "model": model,
                 }

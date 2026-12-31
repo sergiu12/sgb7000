@@ -92,7 +92,7 @@ def _make_capture_handler(state: _CaptureState) -> type[BaseHTTPRequestHandler]:
                     "description": "Playable AG-UI Neon Pong.",
                     "controls": "W/S or Arrow keys, M to mute",
                     "html_code": _MOCK_GAME_HTML,
-                    "version": "0.9.7",
+                    "version": "0.9.8",
                     "deployment": "mock-ag-ui",
                     "model": "gemini-4-neon",
                 }

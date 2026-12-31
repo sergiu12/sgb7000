@@ -1,6 +1,6 @@
 [project]
 name = "sgb7000-e2e"
-version = "0.9.7"
+version = "0.9.8"
 description = "Automated Playwright E2E tests (local + Google Cloud Gemini Platform, fka Gemini Enterprise Agent Platform / GEAP, Computer Use Sandbox CDP)."
 requires-python = ">=3.11"
 dependencies = [

@@ -1,6 +1,6 @@
 [project]
 name = "sgb7000"
-version = "0.9.7"
+version = "0.9.8"
 description = "Simple Game Builder 7000 — Google ADK reference agent for demonstrating Google Cloud Gemini Platform Agent Runtime, managed Sessions, CopilotKit via ag-ui-geap, and Memory Bank."
 authors = [
     {name = "sergiu12"},

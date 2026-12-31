@@ -1,4 +1,4 @@
-# sgb7000 — Simple Game Builder 7000 (v0.9.7)
+# sgb7000 — Simple Game Builder 7000 (v0.9.8)
 
 > [!CAUTION]
 > **Disclaimer**
@@ -9,7 +9,7 @@
 
 **sgb7000 (Simple Game Builder 7000)** is a minimal Google ADK (`AdkApp`) reference agent that turns a chat prompt into a playable HTML5 web game. The core stack deploys just **two services** — an ADK agent on **Google Cloud Gemini Platform** *(fka Gemini Enterprise Agent Platform / GEAP and Vertex AI)* Agent Runtime and a direct Next.js Game Studio UI on Cloud Run behind Identity-Aware Proxy (IAP). Focused, modular showcases in [`demos/`](demos/) reuse that core to demonstrate additional Gemini Platform capabilities and UI integrations such as CopilotKit + `ag-ui-geap` and Gemini Platform Memory Bank.
 
-**Version:** `0.9.7`
+**Version:** `0.9.8` · **Walkthrough:** [SGB7000: Learn to run your agents on Gemini Platform with a not-so-toy agent](https://medium.com/@sergiul/sgb7000-learn-to-run-your-agents-on-gemini-platform-with-a-not-so-toy-agent-6f04a5c6d09e) (Medium)
 
 ![Animated demo of the sgb7000 Game Studio UI: asking sgb7000 with Gemini 4 Neon to create a cozy flower-collecting game, watching it stream thoughts and publish Meadow Bloom into the sandboxed HTML5 game stage, and playing live across the sunlit meadow collecting wildflowers.](docs/sgb7000-collecting-flowers-game.gif)
 

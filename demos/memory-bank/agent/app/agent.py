@@ -36,7 +36,7 @@ from google.genai import types
 logger = logging.getLogger(__name__)
 
 # Semantic version of the sgb7000 solution (kept in lockstep with pyproject.toml / README.md).
-AGENT_VERSION = "0.9.7"
+AGENT_VERSION = "0.9.8"
 # Runtime deployment label (overridden by demos/memory-bank/deploy.sh to sgb7000-memory).
 AGENT_DEPLOYMENT = (
     os.getenv("SGB7000_DEPLOYMENT")
